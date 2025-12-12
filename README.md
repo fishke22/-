@@ -50,3 +50,31 @@ NEXT_PUBLIC_BASE_PATH=/kibitz:kibitz:nick.kino NEXT_PUBLIC_DEFAULT_WS_URI=/fwd-w
 ```
 
 and then copy the contents of `out/` into the package's `pkg/ui/` dir.
+
+## PentAGI Auto-Install Helper
+
+To automate installing and launching [PentAGI](https://github.com/vxcontrol/pentagi) on a Kali Linux host with the project
+cloned under `/home/kali/github-tools/`, use the included helper script:
+
+```bash
+# From the repo root
+./scripts/install_pentagi.sh
+```
+
+The script will:
+
+- Detect your OS/architecture and download the matching official PentAGI installer
+- Create and use the fixed path `/home/kali/github-tools/pentagi`
+- Ensure Docker is running (attempts to start the service with `sudo` when needed)
+- Extract the installer and run it with `sudo` (required for non-root users)
+
+Prerequisites: Docker, wget, unzip, and `sudo` (unless you run the script as root). The script will attempt to auto-install
+missing dependencies on Debian-based systems (using `apt-get` with `sudo` when required) before proceeding. If Docker is installed but the service is stopped, the script will try
+to start it so the installer can proceed. The installer remains interactive for provider/search credentials, but the
+download and launch steps are automated.
+
+On Kali/Ubuntu/Debian systems, you can install the prerequisites with:
+
+```bash
+sudo apt update && sudo apt install -y docker.io unzip wget
+```
